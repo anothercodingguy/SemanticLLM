@@ -27,7 +27,7 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(
     title="Semantic Gateway",
-    description="Rule-based, query-aware context compression, semantic vector caching and complexity routing gateway for Groq-hosted Llama models",
+    description="Rule-based, query-aware context compression, semantic vector caching and complexity routing gateway for Groq-hosted GPT-OSS models",
     version="2.0.0",
     lifespan=lifespan
 )

@@ -6,7 +6,7 @@ class Message(BaseModel):
     content: str
 
 class ChatCompletionRequest(BaseModel):
-    model: Optional[str] = "llama-3.1-8b-instant"
+    model: Optional[str] = "openai/gpt-oss-20b"
     messages: List[Message]
     temperature: Optional[float] = 0.7
     max_tokens: Optional[int] = None

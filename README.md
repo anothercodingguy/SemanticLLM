@@ -2,10 +2,10 @@
 
 [![Python](https://img.shields.io/badge/Python-3.10%2B-blue?style=flat&logo=python&logoColor=white)](https://www.python.org/)
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.100+-009688?style=flat&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com)
-[![Groq](https://img.shields.io/badge/Groq-Llama%203.1%20%7C%203.3-f55036?style=flat)](https://groq.com/)
+[![Groq](https://img.shields.io/badge/Groq-GPT--OSS%2020B%20%7C%20120B-f55036?style=flat)](https://groq.com/)
 [![Qdrant](https://img.shields.io/badge/Qdrant-Vector%20Cache-dc2626?style=flat&logo=qdrant)](https://qdrant.tech/)
 
-A FastAPI gateway that sits between an application and Groq-hosted Llama models. It trims prompt context, answers repeated questions from a semantic cache, and sends each request to a small or a large model depending on the prompt.
+A FastAPI gateway that sits between an application and Groq-hosted GPT-OSS models. It trims prompt context, answers repeated questions from a semantic cache, and sends each request to a small or a large model depending on the prompt.
 
 Live demo: https://semantic-llm.vercel.app
 
@@ -13,7 +13,7 @@ Live demo: https://semantic-llm.vercel.app
 
 - **Context compression.** `POST /compress` splits the context into blocks (markdown sections, code fences, log runs, paragraphs), removes duplicate lines, scores each block by keyword overlap with the query, and drops the low-scoring blocks. The scoring is rule-based and makes no model call. The response lists every kept and dropped block with a reason.
 - **Semantic cache.** Prompts are embedded with `all-MiniLM-L6-v2` (384 dimensions, via fastembed) and stored in Qdrant. A new prompt with cosine similarity of 0.82 or higher to a stored one gets the stored response and skips the model call. If Qdrant is unavailable, an in-process list of the last 200 entries is searched instead.
-- **Model routing.** Prompts that contain code markers, are longer than 250 characters, or include a keyword such as `debug` or `architecture` go to `llama-3.3-70b-versatile`. Everything else goes to `llama-3.1-8b-instant`.
+- **Model routing.** Prompts that contain code markers, are longer than 250 characters, or include a keyword such as `debug` or `architecture` go to `openai/gpt-oss-120b`. Everything else goes to `openai/gpt-oss-20b`.
 - **Provider fallback.** Groq is called first. If that fails, the gateway tries an Ollama server (`llama3`). If both fail, it returns a canned placeholder answer so the request still completes. The response says which of the three answered in `provider.status` (`groq`, `ollama` or `fallback`), and `provider.simulated` is `true` for the placeholder.
 - **Metrics and dashboard.** Each request records token counts, cache hit or miss, latency, and an estimated cost from a price table in `services/metrics.py`. Metrics are kept in memory and also written to Redis when `REDIS_URL` is set. `GET /api/metrics` returns them, and `/` serves a dashboard with a playground.
 
@@ -26,7 +26,7 @@ POST /v1/chat/completions                           api/router.py
   3. cache lookup: exact match, then vector search  services/cache.py
        similarity >= 0.82  -> return the cached response (X-Cache-Lookup: HIT)
        otherwise           -> continue
-  4. pick the 8B or 70B model from the prompt       services/llm.py
+  4. pick the 20B or 120B model from the prompt       services/llm.py
   5. call Groq, then Ollama, then the placeholder   services/llm.py
   6. write the response to the cache                services/cache.py
   7. record metrics and return                      services/metrics.py

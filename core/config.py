@@ -7,8 +7,8 @@ class Settings(BaseSettings):
     CACHE_SIMILARITY_THRESHOLD: float = 0.82
     
     # Model configuration
-    MODEL_SIMPLE: str = "llama-3.1-8b-instant"
-    MODEL_COMPLEX: str = "llama-3.3-70b-versatile"
+    MODEL_SIMPLE: str = "openai/gpt-oss-20b"
+    MODEL_COMPLEX: str = "openai/gpt-oss-120b"
     
     # Complexity heuristics
     COMPLEXITY_MAX_LENGTH: int = 250

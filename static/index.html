@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Semantic Gateway: context trimming, semantic cache and model routing for Groq Llama</title>
-    <meta name="description" content="A FastAPI gateway for Groq-hosted Llama models. It trims long context with rule-based, query-aware block scoring, answers repeat questions from a semantic cache, and routes each prompt to a small or a large model.">
+    <title>Semantic Gateway: context trimming, semantic cache and model routing for Groq GPT-OSS</title>
+    <meta name="description" content="A FastAPI gateway for Groq-hosted GPT-OSS models. It trims long context with rule-based, query-aware block scoring, answers repeat questions from a semantic cache, and routes each prompt to a small or a large model.">
     <meta name="color-scheme" content="dark">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234d88ff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolygon points='12 2 2 7 12 12 22 7 12 2'/%3E%3Cpolyline points='2 17 12 22 22 17'/%3E%3Cpolyline points='2 12 12 17 22 12'/%3E%3C/svg%3E">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -612,14 +612,14 @@
             <div class="container">
                 <div class="hero-grid">
                     <div class="hero-copy">
-                        <p class="eyebrow">FastAPI gateway · Groq Llama 3.1 8B / 3.3 70B · Ollama fallback</p>
+                        <p class="eyebrow">FastAPI gateway · Groq GPT-OSS 20B / 120B · Ollama fallback</p>
                         <h1>
                             <span>Trim the context.</span>
                             <span>Reuse the answer.</span>
                             <span class="accent">Route the rest.</span>
                         </h1>
                         <p class="hero-lede">
-                            Semantic Gateway sits in front of Groq-hosted Llama models. Before a call, it splits long context into blocks, scores each block against the question with keyword rules, and drops the low scorers. Repeat questions are answered from a semantic cache, and each remaining prompt goes to Llama 3.1 8B or Llama 3.3 70B depending on what it contains.
+                            Semantic Gateway sits in front of Groq-hosted GPT-OSS models. Before a call, it splits long context into blocks, scores each block against the question with keyword rules, and drops the low scorers. Repeat questions are answered from a semantic cache, and each remaining prompt goes to GPT-OSS 20B or GPT-OSS 120B depending on what it contains.
                         </p>
                         <div class="hero-cta">
                             <a href="#playground" class="btn btn-primary btn-lg" data-open-tab="tab-play">
@@ -770,7 +770,7 @@ print(res[<span class="c-str">"compressed_text"</span>])</pre>
                         <span class="trace-n" aria-hidden="true">07</span>
                         <div>
                             <h3>Pick the model</h3>
-                            <p>Prompts that contain code markers, are longer than 250 characters, or include a keyword such as <code>debug</code> or <code>architecture</code> go to <code>llama-3.3-70b-versatile</code>. Everything else goes to <code>llama-3.1-8b-instant</code>.</p>
+                            <p>Prompts that contain code markers, are longer than 250 characters, or include a keyword such as <code>debug</code> or <code>architecture</code> go to <code>openai/gpt-oss-120b</code>. Everything else goes to <code>openai/gpt-oss-20b</code>.</p>
                         </div>
                         <span class="trace-file">services/llm.py</span>
                     </li>
@@ -928,7 +928,7 @@ print(res[<span class="c-str">"compressed_text"</span>])</pre>
                                 <button type="button" class="btn btn-sm" data-metrics-retry>Retry</button>
                             </div>
                             <p class="panel-foot">
-                                Read from <code>/api/metrics</code>. These count every request this server has handled, from all visitors. They are kept in server memory unless <code>REDIS_URL</code> is set, so they reset when the server restarts. Cost is an estimate against sending the untrimmed prompt to the 70B model.
+                                Read from <code>/api/metrics</code>. These count every request this server has handled, from all visitors. They are kept in server memory unless <code>REDIS_URL</code> is set, so they reset when the server restarts. Cost is an estimate against sending the untrimmed prompt to the 120B model.
                             </p>
                         </aside>
                     </div>
@@ -992,7 +992,7 @@ print(res[<span class="c-str">"compressed_text"</span>])</pre>
         </div>
         <div class="docs-body">
             <p>
-                Semantic Gateway runs in front of Groq-hosted Llama models, with an Ollama server as a fallback. Both endpoints below are served with and without the <code>/v1</code> prefix. The generated OpenAPI reference is at <a href="/docs">/docs</a>.
+                Semantic Gateway runs in front of Groq-hosted GPT-OSS models, with an Ollama server as a fallback. Both endpoints below are served with and without the <code>/v1</code> prefix. The generated OpenAPI reference is at <a href="/docs">/docs</a>.
             </p>
 
             <h3>1. Trim a context: POST /v1/compress</h3>
@@ -1212,8 +1212,8 @@ print(result["compressed_text"], result["tokens_saved_pct"])</pre>
                 hint: "A code diff followed by log lines that have nothing to do with the question."
             },
             rag: {
-                context: "### Document: Overview\nSemantic Gateway trims prompt context before the model call and caches replies by embedding similarity.\nSemantic Gateway trims prompt context before the model call and caches replies by embedding similarity.\n\n### Document: Pricing Model\nllama-3.1-8b-instant costs $0.05 per 1M input tokens and $0.08 per 1M output tokens.\nllama-3.3-70b-versatile costs $0.59 per 1M input tokens and $0.79 per 1M output tokens.\n\n### Document: Unsupported Features\nLegacy FTP sync is permanently deprecated.",
-                query: "What is the input token pricing for llama-3.1-8b-instant?",
+                context: "### Document: Overview\nSemantic Gateway trims prompt context before the model call and caches replies by embedding similarity.\nSemantic Gateway trims prompt context before the model call and caches replies by embedding similarity.\n\n### Document: Pricing Model\nopenai/gpt-oss-20b costs $0.17 per 1M input tokens and $0.36 per 1M output tokens.\nopenai/gpt-oss-120b costs $0.33 per 1M input tokens and $0.71 per 1M output tokens.\n\n### Document: Unsupported Features\nLegacy FTP sync is permanently deprecated.",
+                query: "What is the input token pricing for openai/gpt-oss-20b?",
                 hint: "Three retrieved chunks, one of which answers the question."
             },
             complex: {
@@ -1523,7 +1523,7 @@ print(result["compressed_text"], result["tokens_saved_pct"])</pre>
             var costNote = $('details-note');
             costNote.textContent = '';
             costNote.appendChild(document.createTextNode(
-                'Cost is an estimate: the baseline is the untrimmed prompt on the 70B model, priced from the table in '
+                'Cost is an estimate: the baseline is the untrimmed prompt on the 120B model, priced from the table in '
             ));
             costNote.appendChild(el('code', {}, 'services/metrics.py'));
             costNote.appendChild(document.createTextNode(

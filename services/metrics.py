@@ -8,16 +8,16 @@ logger = logging.getLogger(__name__)
 
 # ── Centralized Pricing Model (USD per 1M tokens) ──────────────────────
 PRICING = {
-    "llama-3.1-8b-instant": {"input": 0.05, "output": 0.08},
-    "llama-3.3-70b-versatile": {"input": 0.59, "output": 0.79},
-    "default": {"input": 0.05, "output": 0.08}
+    "openai/gpt-oss-20b": {"input": 0.17, "output": 0.36},
+    "openai/gpt-oss-120b": {"input": 0.33, "output": 0.71},
+    "default": {"input": 0.17, "output": 0.36}
 }
 
 def calculate_direct_cost(original_tokens: int, completion_tokens: int) -> float:
     """
-    Calculates the uncompressed baseline cost on a full 70B model.
+    Calculates the uncompressed baseline cost on the full 120B model.
     """
-    rate = PRICING["llama-3.3-70b-versatile"]
+    rate = PRICING["openai/gpt-oss-120b"]
     input_cost = (original_tokens / 1_000_000.0) * rate["input"]
     output_cost = (completion_tokens / 1_000_000.0) * rate["output"]
     return input_cost + output_cost

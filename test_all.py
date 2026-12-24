@@ -134,11 +134,11 @@ def test_complexity_evaluator():
     complex_prompt = "Can you write an architecture analysis, benchmark algorithm, and debug code for this complex system?"
     
     model_s, tier_s, reason_s = evaluate_complexity(simple_prompt)
-    assert model_s == "llama-3.1-8b-instant"
+    assert model_s == "openai/gpt-oss-20b"
     assert tier_s == "SIMPLE"
     
     model_c, tier_c, reason_c = evaluate_complexity(complex_prompt)
-    assert model_c == "llama-3.3-70b-versatile"
+    assert model_c == "openai/gpt-oss-120b"
     assert tier_c == "COMPLEX"
     print("✅ Model complexity routing classification test passed")
 
@@ -146,11 +146,11 @@ def test_pricing_and_cost_calculations():
     direct = calculate_direct_cost(1000, 100)
     assert direct > 0
     
-    actual_8b = calculate_actual_cost("llama-3.1-8b-instant", 1000, 100, is_cache_hit=False)
-    assert actual_8b > 0
-    assert direct > actual_8b
+    actual_20b = calculate_actual_cost("openai/gpt-oss-20b", 1000, 100, is_cache_hit=False)
+    assert actual_20b > 0
+    assert direct > actual_20b
     
-    cached_cost = calculate_actual_cost("llama-3.3-70b-versatile", 1000, 100, is_cache_hit=True)
+    cached_cost = calculate_actual_cost("openai/gpt-oss-120b", 1000, 100, is_cache_hit=True)
     assert cached_cost == 0.0
     print("✅ Cost calculation and pricing formulas passed")
 
